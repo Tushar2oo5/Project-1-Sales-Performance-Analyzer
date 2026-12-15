@@ -1,20 +1,46 @@
 # Project-1-Sales-Performance-Analyzer
-My first Python project on the road to data analytics — a small sales performance analyzer built with core Python. No sum(), max(), or min() allowed, just functions, loops, conditionals, and lists.
-Sales Performance Analyzer
-This is my first Python project as I work toward becoming a data analyst.
+sales = [12500, 8900, 15200, 7600, 18400, 9800, 21000]
+def total(data):
+    t=0
+    for i in data:
+        t+=i
+    return t  
 
-I'm currently studying Python and building the skills needed for data analyst jobs, and I wanted to build something small from scratch instead of only following tutorials. This project takes a list of monthly sales figures and calculates the total, average, highest sale, lowest sale, and how many months performed above average.
 
-The main rule I set for myself was simple: no using sum(), max(), or min(). I had to write the logic manually using loops and conditionals. It made the project harder than it needed to be, but that was the point. I wanted to understand what those built-in functions are actually doing behind the scenes.
+def average(data):
+    t=0
+    for i in data:
+        t+=i
+    return(round(t/len(data),2))
+    
+def highest_sales(data):
+    maximum=0
+    for i in data:
+        if i>data[0]:
+            maximum=i
+        else:
+            continue
+    return maximum
 
-What it does
-Calculates total sales from a list of monthly figures
-Finds the average sale
-Identifies the highest and lowest sales months
-Counts how many months were above average
-Sample output: 
-Total: 93400
-Average: 13342.86
-Maximum: 21000
-Minimum: 7600
-Above Average: 3
+def lowest_sales(data):
+    minimum=0
+    for i in data:
+        if i<data[0]:
+            minimum=i
+        else:
+            continue
+    return minimum
+
+def above_average(data):
+    avg=average(data)
+    count=0
+    for x in data:
+             if x>=avg:
+                 count+=1 
+    return count 
+    
+print("Total: ",total(sales))
+print("Average: ",average(sales))
+print("Maximum: ",highest_sales(sales))
+print("Minimum: ",lowest_sales(sales))
+print("Above Average: ",above_average(sales))
